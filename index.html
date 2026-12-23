@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <meta name="description" content="“她潜力”全女华语诗歌大赛，邀请每一位女性书写者以诗相见。总奖金池 10 万美元，即日起至 2027 年 1 月 20 日 18:00（北京时间）征稿。">
+  <title>她潜力 · 全女华语诗歌大赛</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2eb;
+      --paper-deep: #ebe6dc;
+      --ink: #25231f;
+      --muted: #716c63;
+      --rule: #d7d0c4;
+      --red: #a83c32;
+      --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 64px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    .wordmark-mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      color: var(--paper);
+      background: var(--red);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      font-size: 13px;
+    }
+
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--red); }
+
+    .nav .nav-cta {
+      padding: 8px 16px;
+      border: 1px solid var(--ink);
+    }
+
+    .hero {
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 250px;
+      align-items: center;
+      gap: 70px;
+      padding-block: 84px 90px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 26px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+    }
+
+    .eyebrow::before {
+      width: 25px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 700px;
+      margin-bottom: 24px;
+      font-family: var(--serif);
+      font-size: clamp(42px, 6.2vw, 76px);
+      font-weight: 500;
+      line-height: 1.27;
+      letter-spacing: .045em;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--red);
+      font-size: .64em;
+      letter-spacing: .13em;
+    }
+
+    .hero-copy {
+      max-width: 550px;
+      margin-bottom: 31px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 2;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 24px;
+      color: #fff;
+      background: var(--red);
+      text-decoration: none;
+      font-size: 14px;
+      transition: background-color .2s ease;
+    }
+
+    .button:hover { background: #852d26; }
+
+    .text-link {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .hero-note {
+      padding: 28px 24px;
+      border: 1px solid var(--rule);
+      align-self: center;
+    }
+
+    .hero-note .note-label {
+      margin-bottom: 13px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .12em;
+    }
+
+    .hero-note strong {
+      display: block;
+      color: var(--red);
+      font-family: var(--serif);
+      font-size: clamp(31px, 3.5vw, 42px);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .hero-note .note-foot {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .deadline {
+      margin-top: 24px;
+      padding-top: 17px;
+      border-top: 1px solid var(--rule);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .deadline span { display: block; color: var(--muted); }
+
+    .section {
+      padding-block: 82px;
+      border-top: 1px solid var(--rule);
+      scroll-margin-top: 24px;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 32px;
+      margin-bottom: 42px;
+    }
+
+    .section-kicker {
+      margin: 7px 0 0;
+      color: var(--red);
+      font-size: 12px;
+      letter-spacing: .14em;
+    }
+
+    h2 {
+      margin-bottom: 13px;
+      font-family: var(--serif);
+      font-size: clamp(27px, 3.4vw, 39px);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .section-intro {
+      max-width: 650px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .awards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .award {
+      min-height: 190px;
+      padding: 26px 28px 27px 0;
+    }
+
+    .award + .award {
+      padding-left: 28px;
+      border-left: 1px solid var(--rule);
+    }
+
+    .award-rank {
+      margin-bottom: 14px;
+      color: var(--red);
+      font-size: 12px;
+      letter-spacing: .12em;
+    }
+
+    .award h3 {
+      margin-bottom: 7px;
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 500;
+    }
+
+    .award p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .award .amount {
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 18px;
+    }
+
+    .prize-note {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      margin: 19px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 25px 24px 0 0;
+    }
+
+    .timeline-item + .timeline-item { padding-left: 24px; }
+
+    .timeline-item::before {
+      position: absolute;
+      top: -4px;
+      left: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      content: "";
+      background: var(--red);
+    }
+
+    .timeline-date {
+      margin-bottom: 10px;
+      color: var(--red);
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    .timeline-item h3 {
+      margin-bottom: 7px;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 500;
+    }
+
+    .timeline-item p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .rule {
+      min-height: 128px;
+      padding: 22px;
+      background: var(--paper);
+    }
+
+    .rule-number {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--red);
+      font-family: var(--serif);
+      font-size: 14px;
+    }
+
+    .rule p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .closing {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 39px 0 43px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .closing h2 {
+      margin-bottom: 5px;
+      font-size: 25px;
+    }
+
+    .closing p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .site-footer {
+      padding-block: 25px 30px;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .organizers {
+      max-width: 650px;
+      margin: 0;
+      line-height: 1.9;
+    }
+
+    .organizers strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .contact { white-space: nowrap; }
+    .contact a { text-underline-offset: 3px; }
+
+    .copyright {
+      margin: 18px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 40px, 560px); }
+
+      .site-header { height: 68px; }
+      .wordmark { font-size: 18px; }
+      .wordmark-mark { width: 25px; height: 25px; }
+      .nav { gap: 15px; font-size: 12px; }
+      .nav a:not(.nav-cta) { display: none; }
+      .nav .nav-cta { padding: 6px 11px; }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 37px;
+        padding-block: 67px 62px;
+      }
+
+      .hero-copy { font-size: 14px; }
+      .hero-note { max-width: 390px; padding: 22px; }
+      .hero-note strong { font-size: 34px; }
+
+      .section { padding-block: 60px; }
+      .section-heading { grid-template-columns: 1fr; gap: 10px; margin-bottom: 30px; }
+
+      .awards { grid-template-columns: 1fr; }
+      .award { min-height: auto; padding: 21px 0; }
+      .award + .award { padding-left: 0; border-top: 1px solid var(--rule); border-left: 0; }
+      .award-rank { margin-bottom: 6px; }
+      .award h3 { display: inline-block; margin: 0 10px 0 0; }
+      .award .amount { display: inline-block; }
+      .award p:not(.award-rank) { margin-top: 4px; }
+      .prize-note { flex-direction: column; gap: 5px; }
+
+      .timeline { grid-template-columns: 1fr; margin-left: 3px; border-top: 0; border-left: 1px solid var(--rule); }
+      .timeline-item, .timeline-item + .timeline-item { padding: 0 0 28px 23px; }
+      .timeline-item:last-child { padding-bottom: 0; }
+      .timeline-item::before { top: 8px; left: -4px; }
+
+      .rules-grid { grid-template-columns: 1fr; }
+      .rule { min-height: auto; padding: 17px 19px; }
+      .rule-number { display: inline-block; margin: 0 10px 0 0; }
+
+      .closing { align-items: flex-start; flex-direction: column; gap: 21px; padding-block: 30px; }
+      .footer-top { flex-direction: column; gap: 12px; }
+      .contact { white-space: normal; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#" aria-label="她潜力全女华语诗歌大赛首页">
+      <span class="wordmark-mark" aria-hidden="true">她</span>
+      <span>她潜力</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#awards">奖项设置</a>
+      <a href="#timeline">赛事日程</a>
+      <a href="#about">参赛须知</a>
+      <a class="nav-cta" href="https://v.wjx.cn/vm/Y5E6QoX.aspx" target="_blank" rel="noopener noreferrer">立即投稿 ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">HER POTENTIAL · POETRY PRIZE</p>
+        <h1 id="page-title">让每一种声音<span>都成为诗</span></h1>
+        <p class="hero-copy">“她潜力”全女华语诗歌大赛，邀请每一位女性书写者，以诗记录此刻、回应世界。主题与形式不限，期待读到独属于你的表达。</p>
+        <div class="hero-actions">
+          <a class="button" href="https://v.wjx.cn/vm/Y5E6QoX.aspx" target="_blank" rel="noopener noreferrer">报名并提交作品 <span aria-hidden="true">&nbsp;↗</span></a>
+          <a class="text-link" href="#about">了解参赛须知</a>
+        </div>
+      </div>
+      <aside class="hero-note" aria-label="赛事奖金与投稿截止时间">
+        <p class="note-label">TOTAL PRIZE POOL · 总奖金池</p>
+        <strong>US$100,000</strong>
+        <p class="note-foot">让好作品，被认真看见。</p>
+        <div class="deadline">
+          <span>投稿截止（北京时间）</span>
+          2027 年 1 月 20 日 18:00
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="awards">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">01 / AWARDS</p>
+          <div>
+            <h2>为每一份真诚表达，<br>留一个位置。</h2>
+            <p class="section-intro">设置金奖、银奖、铜奖，总获奖比例为 50%。获奖作品均可参与奖金分配。</p>
+          </div>
+        </div>
+        <div class="awards">
+          <article class="award">
+            <p class="award-rank">GOLD · 金奖</p>
+            <h3>金奖</h3>
+            <p class="amount">US$10,000</p>
+            <p>1 名，独享金奖奖金</p>
+          </article>
+          <article class="award">
+            <p class="award-rank">SILVER · 银奖</p>
+            <h3>银奖</h3>
+            <p>获奖名额与奖金数额</p>
+            <p>将根据报名人数确定</p>
+          </article>
+          <article class="award">
+            <p class="award-rank">BRONZE · 铜奖</p>
+            <h3>铜奖</h3>
+            <p>获奖名额与奖金数额</p>
+            <p>将根据报名人数确定</p>
+          </article>
+        </div>
+        <p class="prize-note">
+          <span>金奖以外的奖金由银奖、铜奖获奖者共同分享。</span>
+          <span>获奖奖金将在结果通知后统一发放（加密货币支付）。</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="timeline">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">02 / TIMELINE</p>
+          <div>
+            <h2>从写下第一行，到被更多人读到。</h2>
+            <p class="section-intro">留意邮箱，赛事进展与获奖结果将通过邮件联系。</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <p class="timeline-date">即日起 — 2027.01.20 18:00</p>
+            <h3>报名与作品提交</h3>
+            <p>填写报名信息并提交作品。截止时间为北京时间。</p>
+          </article>
+          <article class="timeline-item">
+            <p class="timeline-date">2027 年 3 月</p>
+            <h3>作品评选</h3>
+            <p>评审团队开展作品评选，确定获奖名单。</p>
+          </article>
+          <article class="timeline-item">
+            <p class="timeline-date">评选结束后 · 2027 年 5 月</p>
+            <h3>结果通知与作品公示</h3>
+            <p>邮件通知获奖结果并发放证书、奖金；优秀作品将于 5 月公示。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">03 / GUIDELINES</p>
+          <div>
+            <h2>把你的诗，寄给我们。</h2>
+            <p class="section-intro">报名之前，请确认以下投稿信息。</p>
+          </div>
+        </div>
+        <div class="rules-grid">
+          <div class="rule">
+            <span class="rule-number">01</span>
+            <p>每人限投稿三篇作品。</p>
+          </div>
+          <div class="rule">
+            <span class="rule-number">02</span>
+            <p>作品内容、格式与主题不限。</p>
+          </div>
+          <div class="rule">
+            <span class="rule-number">03</span>
+            <p>请于 2027 年 1 月 20 日 18:00（北京时间）前完成报名及提交。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing wrap" aria-label="立即投稿">
+      <div>
+        <h2>期待你的诗。</h2>
+        <p>下一首被记住的诗，或许正等着你写下。</p>
+      </div>
+      <a class="button" href="https://v.wjx.cn/vm/Y5E6QoX.aspx" target="_blank" rel="noopener noreferrer">报名并提交作品 <span aria-hidden="true">&nbsp;↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <p class="organizers"><strong>主办单位</strong><br>Her Potential 她潜力社区 · 中国社会科学院当代城乡发展规划院</p>
+        <p class="contact">赛事咨询：<a href="mailto:dmz22ax@outlook.com">dmz22ax@outlook.com</a></p>
+      </div>
+      <p class="copyright">她潜力 · 全女华语诗歌大赛　© 2026–2027</p>
+    </div>
+  </footer>
+</body>
+</html>
